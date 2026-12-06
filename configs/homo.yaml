@@ -1,0 +1,53 @@
+# Однорідний кластер використовує параметри класів із таблиці 2.1.
+cluster:
+  name: homo
+  speeds: [1, 1, 1, 1, 1, 1, 1, 1]
+
+workload:
+  mean_cost: 5.4
+  mean_cost_drift: 0.0
+  # Початкова оцінка вартості класу дорівнює його математичному сподіванню.
+  initial_estimate: class_mean
+  classes:
+    - class_id: 1
+      name: short
+      share: 0.60
+      mean_cost: 1.0
+      log_sigma: 0.5
+      deadline_coefficient: 12.0
+    - class_id: 2
+      name: medium
+      share: 0.30
+      mean_cost: 6.0
+      log_sigma: 0.7
+      deadline_coefficient: 8.0
+    - class_id: 3
+      name: long
+      share: 0.10
+      mean_cost: 30.0
+      log_sigma: 0.9
+      deadline_coefficient: 5.0
+
+simulation:
+  beta: 0.1
+  sample_size: 3
+  telemetry_delay: 0.0
+  steal_sample_size: null
+  bmax: null
+  queue_limit: null
+  warmup_fraction: 0.1
+  tasks_per_run: 30000
+  runs: 5
+  seed: 2026
+  rho_values: [0.5, 0.7, 0.85, 0.95]
+  sensitivity_rhos: [0.85, 0.95]
+  sensitivity_sample_sizes: [1, 2, 3, 5, 8]
+  sensitivity_betas: [0.02, 0.1, 0.3, 0.7]
+
+method:
+  stealing_victim_load: estimated_remaining_work
+  tie_breaking: random
+
+backpressure:
+  overflow_policy: reject
+  bmax_values: [5, 10, 20, 40]

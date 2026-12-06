@@ -1,0 +1,36 @@
+# Віртуальне середовище
+.venv/
+venv/
+
+# Кеші Python і pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Звіти про покриття тестами
+.coverage
+.coverage.*
+htmlcov/
+
+# Артефакти збирання та пакування
+build/
+dist/
+*.egg-info/
+
+# Локальні змінні середовища
+.env
+.env.*
+!.env.example
+
+# Тимчасові файли
+*.tmp
+
+# Результати симуляцій та експериментів
+results/**
+!results/**/
+!results/**/*.md
+
+
+z/
